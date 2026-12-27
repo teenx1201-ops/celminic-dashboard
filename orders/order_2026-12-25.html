@@ -213,7 +213,7 @@ h1 { text-align: center; font-size: 22px; margin-bottom: 4px; letter-spacing: 2p
 <button class="date-btn" onclick="switchDate('main')">정식발주 <span class="date-type type-main">271개</span></button>
 <button class="date-btn" disabled style="opacity:0.4;cursor:default;">추가발주 <span class="date-type type-extra">0건</span></button>
 <button class="date-btn active" onclick="switchDate('total')">전체 합산 <span class="date-type type-total">271개</span></button>
-<button class="gritree-dl-btn" onclick="downloadGritreeExcel(event)" title="현재 보이는 발주서 → 그리트리 배대지 엑셀">🌳 그리트리 엑셀</button>
+<button class="gritree-dl-btn" onclick="downloadGritreeExcel(event)" title="현재 보이는 발주서 → 직콘 배대지 엑셀">🌳 직콘 엑셀</button>
 </div>
 <div class="nav-bar">
   <div class="prod-dropdown-wrap" id="prod-dropdown-wrap">
@@ -1629,13 +1629,13 @@ async function downloadGritreeExcel(e) {
     const resp = await fetch(url);
     if (!resp.ok) {
       const err = await resp.text();
-      alert('❌ 그리트리 엑셀 생성 실패: ' + err.slice(0, 200));
+      alert('❌ 직콘 엑셀 생성 실패: ' + err.slice(0, 200));
       return;
     }
     const blob = await resp.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'gritree_' + (date || 'export') + '_' + mode + '.xlsx';
+    a.download = 'jikcon_' + (date || 'export') + '_' + mode + '.xlsx';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
